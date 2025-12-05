@@ -7,116 +7,80 @@
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Tell Tailwind to process this block -->
-    <style type="text/tailwindcss">
-      @layer components {
-        /* Astronaut head component */
-        .astro-head {
-          @apply absolute inset-0 m-auto;
-          background-image: url("assets/indiana-head.webp"); /* <--- change if needed */
-          background-size: contain;
-          background-repeat: no-repeat;
-          background-position: center;
-          transform-origin: center bottom;
-          animation:
-            astro-lift 900ms cubic-bezier(0.44, 0.08, 0.12, 0.98) forwards,
-            astro-bob 4s ease-in-out 900ms infinite;
-        }
-
-        /* Costa shooting star component */
-        .costa-star {
-          @apply absolute;
-          width: 44px;
-          height: 44px;
-          pointer-events: none;
-          opacity: 0;
-          transform-origin: center;
-          animation: costa-star-flight 1.4s cubic-bezier(0.44, 0.08, 0.12, 0.98) 550ms
-            forwards;
-        }
-
-        .costa-star::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(
-            circle at 30% 30%,
-            #ffffff 0,
-            #ffe2ff 25%,
-            #ff5ed9 50%,
-            #5b6bff 100%
-          );
-          /* GitHub-style mask */
-          mask-image: url("assets/costa-star.webp"); /* <--- change if needed */
-          mask-repeat: no-repeat;
-          mask-position: center;
-          mask-size: contain;
-        }
-
-        .costa-star::after {
-          content: "";
-          position: absolute;
-          inset: -6px;
-          background: radial-gradient(
-            circle,
-            rgba(245, 174, 255, 0.9),
-            rgba(2, 7, 19, 0)
-          );
-          filter: blur(4px);
-          opacity: 0.7;
-        }
-      }
-
-      @layer utilities {
-        @keyframes astro-lift {
-          0% {
-            transform: translateY(16px);
-            opacity: 0;
-          }
-          100% {
-            transform: translateY(0);
-            opacity: 1;
-          }
-        }
-
-        @keyframes astro-bob {
-          0%,
-          100% {
-            transform: translateY(0);
-          }
-          50% {
-            transform: translateY(-6px);
-          }
-        }
-
-        @keyframes costa-star-flight {
-          0% {
-            opacity: 0;
-            transform: translate(120px, -80px) scale(0.4) rotate(20deg);
-          }
-          15% {
-            opacity: 1;
-          }
-          65% {
-            opacity: 1;
-            transform: translate(10px, -10px) scale(1) rotate(-8deg);
-          }
-          100% {
-            opacity: 0;
-            transform: translate(0, 0) scale(0.85) rotate(-12deg);
-          }
-        }
-      }
-    </style>
   </head>
+  <body class="bg-slate-950 flex-col text-slate-50">
+   <main class="bg-black min-h-screen">
+    <div class="wrapper">
+    <!-- Section 1 -->
+    <section
+      class="relative text-white h-[80vh] w-full bg-slate-950 grid place-content-center sticky top-0"
+    >
+      <div
+        class="pointer-events-none absolute inset-0
+               bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),
+                   linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)]
+               bg-[length:54px_54px]
+               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+      ></div>
 
-  <body class="min-h-screen bg-slate-950 flex items-center justify-center text-slate-50">
-    <div class="relative w-64 h-64">
-      <!-- Astronaut head -->
-      <div class="astro-head"></div>
+      <h1 class="2xl:text-7xl text-6xl px-8 font-semibold text-center tracking-tight leading-[120%] relative">
+        I know exactly what you're <br />
+        looking for! Scroll please 👇
+      </h1>
+    </section>
 
-      <!-- Costa shooting star positioned near visor -->
-      <div class="costa-star top-10 right-10"></div>
+    <!-- Section 2 -->
+    <section
+      class="w-[768px] mx-auto relative bg-blue-300 text-black grid place-content-center h-screen top-0 rounded-t-2xl overflow-hidden"
+    >
+      <div
+        class="pointer-events-none absolute inset-0
+               bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),
+                   linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)]
+               bg-[length:54px_54px]
+               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+      ></div>
+
+      <h1 class="2xl:text-7xl text-4xl px-8 font-semibold text-center tracking-tight leading-[120%] relative">
+        If you don't like this sticky scroll… <br />
+        fork it and make it better 💼
+      </h1>
+    </section>
+
+    <!-- Section 3 -->
+    <section
+      class="relative text-white h-screen bg-green-300 grid place-content-center"
+    >
+      <div
+        class="pointer-events-none absolute inset-0
+               bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),
+                   linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)]
+               bg-[length:54px_54px]
+               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+      ></div>
+
+      <h1 class="2xl:text-7xl text-5xl px-8 font-semibold text-center tracking-tight leading-[120%] relative">
+        Don't forget to share <br />
+        these sticky CSS tricks 😎
+      </h1>
+    </section>
+        <section
+      class="relative text-white h-screen bg-red-300 grid place-content-center"
+    >
+      <div
+        class="pointer-events-none absolute inset-0
+               bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),
+                   linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)]
+               bg-[length:54px_54px]
+               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"
+      ></div>
+
+      <h1 class="2xl:text-7xl text-5xl px-8 font-semibold text-center tracking-tight leading-[120%] relative">
+        Don't forget to share <br />
+        these sticky CSS tricks 😎
+      </h1>
+    </section>
     </div>
+</main>
   </body>
 </html>

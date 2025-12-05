@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Costa Astronaut Animation</title>
+
+    <!-- Tailwind Play CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tell Tailwind to process this block -->
+    <style type="text/tailwindcss">
+      @layer components {
+        /* Astronaut head component */
+        .astro-head {
+          background-image: url("assets/indiana-head.webp"); /* <--- your file */
+          background-size: contain;
+          background-repeat: no-repeat;
+          background-position: center;
+          transform-origin: center bottom;
+          animation: astro-pop 3s cubic-bezier(0.44, 0.08, 0.12, 0.98) forwards;
+        }
+
+        .astro-glow {
+          @apply absolute inset-0 m-auto;
+          background: radial-gradient(
+            circle,
+            rgba(255, 149, 255, 0.35),
+            rgba(0, 0, 0, 0)
+          );
+          filter: blur(40px);   /* <-- very soft edge */
+          z-index: -1;          /* behind the astronaut */
+          transform: scale(1.2);
+        }
+
+        /* Costa shooting star component */
+        .costa-star {
+          @apply absolute;
+          width: 44px;
+          height: 44px;
+          pointer-events: none;
+          opacity: 0;
+          transform-origin: center;
+          animation: costa-star-flight 1.4s cubic-bezier(0.44, 0.08, 0.12, 0.98) 550ms
+            forwards;
+        }
+
+        .costa-star::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(
+            circle at 30% 30%,
+            #ffffff 0,
+            #ffe2ff 25%,
+            #ff5ed9 50%,
+            #5b6bff 100%
+          );
+          /* GitHub-style mask */
+          mask-image: url("assets/costa-star.webp"); /* <--- change if needed */
+          mask-repeat: no-repeat;
+          mask-position: center;
+          mask-size: contain;
+        }
+
+        .costa-star::after {
+          content: "";
+          position: absolute;
+          inset: -6px;
+          background: radial-gradient(
+            circle,
+            rgba(245, 174, 255, 0.9),
+            rgba(2, 7, 19, 0)
+          );
+          filter: blur(4px);
+          opacity: 0.7;
+        }
+      }
+
+      @layer utilities {
+        @keyframes astro-pop {
+          0% {
+            transform: translateY(24px) scale(0.9) rotate(-6deg);
+            opacity: 0;
+          }
+          60% {
+            transform: translateY(-4px) scale(1.03) rotate(3deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(0) scale(1) rotate(0deg);
+            opacity: 1;
+          }
+        }
+
+        @keyframes astro-lift {
+          0% {
+            transform: translateY(16px);
+            opacity: 0;
+          }
+          100% {
+            transform: translateY(0);
+            opacity: 1;
+          }
+        }
+
+        @keyframes astro-bob {
+          0%,
+          100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(-6px);
+          }
+        }
+
+        @keyframes costa-star-flight {
+          0% {
+            opacity: 0;
+            transform: translate(120px, -80px) scale(0.4) rotate(20deg);
+          }
+          15% {
+            opacity: 1;
+          }
+          65% {
+            opacity: 1;
+            transform: translate(10px, -10px) scale(1) rotate(-8deg);
+          }
+          100% {
+            opacity: 0;
+            transform: translate(0, 0) scale(0.85) rotate(-12deg);
+          }
+        }
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-950 flex-col text-slate-50">
+   <section class="relative overflow-hidden" data-hero="hero">
+      <!-- Universe / astronaut + frame in one scroll container -->
+      <div class="relative w-full min-h-[1400px]"><!-- Container for astronaut and content -->
+        <!-- Sticky astronaut wrapper -->
+        <div class="sticky top-24 flex justify-center pointer-events-none">
+          <!-- Astronaut head -->
+          <!-- <div class="astro-glow size-[600px] rotate-45"></div> -->
+          <div class="hidden md:block size-[800px]" data-astro>
+            <div class="astro-head size-full"></div>
+          </div>
+        </div>
+
+        <!-- Frame / carousel that scrolls up and over the astronaut -->
+        <div class="relative z-20 mt-[260px]">
+          <div class="relative w-[900px] h-[450px] rounded-[32px] overflow-hidden mx-auto">
+            <!-- Glow behind frame -->
+            <div
+              class="absolute inset-0 rounded-t-[32px]
+                    bg-[radial-gradient(circle_at_top_center,rgba(140,0,255,0.25),rgba(0,0,0,0))]
+                    pointer-events-none">
+            </div>
+
+            <!-- Glass frame surface -->
+            <div
+              class="absolute inset-0 rounded-t-[32px]
+                    border border-white/20
+                    bg-white/5 backdrop-blur-[8px]">
+            </div>
+
+            <!-- Dummy content -->
+            <div class="absolute inset-[24px] rounded-[20px] bg-slate-900/90"></div>
+          </div>
+
+          <div class="mt-6 text-center">
+            <p>carousel and others will go here</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom glow band -->
+      <div
+        class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-[radial-gradient(circle_at_top,rgba(129,140,248,0.45),transparent)]">
+      </div>
+    </section>
+    <section>
+      <div class="h-[300px] w-full bg-green-800">
+        <!-- Placeholder for additional content -->
+        <p>hello world</p>
+      </div>
+    </section>
+    <section>
+      <div class="h-[300px] w-full bg-green-800">
+        <!-- Placeholder for additional content -->
+        <p>hello world</p>
+      </div>
+    </section>
+    <section>
+      <div class="h-[300px] w-full bg-green-800">
+        <!-- Placeholder for additional content -->
+        <p>hello world</p>
+      </div>
+    </section>
+    <section>
+      <div class="h-[300px] w-full bg-yellow-800">
+        <!-- Placeholder for additional content -->
+        <p>hello world</p>
+      </div>
+    </section>
+    <script>
+      document.addEventListener('DOMContentLoaded', function () {
+        const hero = document.querySelector('[data-hero="hero"]');
+        const astro = document.querySelector('[data-astro]');
+        if (!hero || !astro) return;
+
+        let ticking = false;
+
+        function updateParallax() {
+          const rect = hero.getBoundingClientRect();
+          const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+          // Define a scroll window within which the effect happens
+          const start = viewportHeight * 0.1;
+          const end = viewportHeight * 0.9;
+          const y = rect.top;
+          let progress = (start - y) / (end - start);
+          progress = Math.max(0, Math.min(1, progress));
+
+          // Parallax-style transform values (tweak to taste)
+          const translateY = progress * -40;      // move up to -40px
+          const scale = 1 - progress * 0.12;      // shrink to ~0.88
+          const opacity = 1 - progress * 0.4;     // fade a bit but never fully
+
+          astro.style.transform = `translateY(${translateY}px) scale(${scale})`;
+          astro.style.opacity = opacity;
+
+          ticking = false;
+        }
+
+        function onScroll() {
+          if (!ticking) {
+            window.requestAnimationFrame(updateParallax);
+            ticking = true;
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        updateParallax(); // initial position
+      });
+    </script>
+  </body>
+</html>
