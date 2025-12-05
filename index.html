@@ -6,6 +6,7 @@
 
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
     <style>
       @keyframes zoomOnScroll {
         from {
@@ -69,16 +70,11 @@
           <path class="transition-transform duration-500 ease-out origin-center group-hover:animate-[spin_3s_linear_infinite] [transform-box:fill-box]" d="M74.8457 62.2455C79.2566 65.3461 86.8181 68.4467 86.8181 68.4467C86.8181 68.4467 79.8867 70.3071 74.8457 74.0279C69.8047 77.7486 67.2842 88.2908 67.2842 88.2908C67.2842 88.2908 63.5034 76.5084 60.3528 74.0279C57.2021 71.5473 47.7502 68.4467 47.7502 68.4467C47.7502 68.4467 55.9419 65.9662 60.3528 62.2455C64.7637 58.5247 67.2842 49.2228 67.2842 49.2228C67.2842 49.2228 70.4348 59.1448 74.8457 62.2455Z" fill="#F9FAFB"/>
         </svg>
       </div>
-
-      <!-- bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),
-                   linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)]
-               bg-[length:54px_54px]
-               [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] -->
-      <div class="absolute top-[200px] w-full scroll-zoom-fade">      
+      <div class="absolute top-[200px] w-full scroll-zoom-fade z-10">      
         <h1 class="max-w-3xl mx-10 text-3xl font-semibold tracking-tight text-center md:mx-auto md:text-6xl">
           Costa makes building with AI a team sport
         </h1>
-        <div class="mt-8 ">
+        <div class="mt-8">
           <form action="https://formspree.io/f/mgvgyjwv" method="post" class="flex items-center max-w-sm p-1 mx-auto overflow-hidden rounded-full bg-white/10 backdrop-blur-sm">
           <input id="email" type="email" name="email" required="" placeholder="you@example.com" class="flex-1 px-4 py-2 text-white bg-transparent placeholder-white/60 focus:outline-none">
           <button type="submit" class="px-4 py-2 mr-1 text-sm font-medium transition bg-indigo-800 rounded-full hover:cursor-pointer hover:scale-105 hover:bg-indigo-900">
@@ -86,9 +82,23 @@
           </button>
           </form>
         </div>
+        <div class="mt-8 flex gap-6 justify-center items-center flex-wrap">
+        <a href="https://docs.costa.security" class="flex items-center justify-center gap-2 text-white/90 hover:text-white duration-200 text-lg border-2 border-emerald-600 rounded-full px-3 py-1 hover:scale-105 transition-transform bg-slate-950/85">
+          <span class="material-symbols-rounded text-emerald-600">
+            book_5
+          </span>
+          Docs
+        </a>
+        <a href="https://ai.costa.app" class="flex items-center justify-center gap-2 text-white/90 hover:text-white duration-200 text-lg border-2 border-indigo-400 rounded-full px-3 py-1 hover:scale-105 transition-transform bg-slate-950/85">
+          <span class="material-symbols-rounded text-indigo-400">
+            arrow_circle_right
+          </span>
+          Login <span class="text-[10px] px-1 leading-none py-1 rounded-full text-indigo-400 uppercase backdrop-blur">Beta Only</span>
+        </a>
+      </div>
       </div>
 
-      <div class="absolute w-full top-[400px] astro-pop">
+      <div class="absolute w-full top-[400px] astro-pop -z-1">
         <div class="size-[650px] mx-auto">
           <div class="hidden astro-head size-full md:block"></div>
         </div>
