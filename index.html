@@ -6,6 +6,7 @@
 
     <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Material Symbols -->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded">
     <style>
       @keyframes zoomOnScroll {
@@ -55,9 +56,35 @@
         transform-origin: center bottom;
         animation: astro-pop 2500ms cubic-bezier(0.44, 0.08, 0.12, 0.98) forwards;
       }
+      .embla {
+        width: 100%;
+      }
+      .embla__container {
+        display: flex;
+        touch-action: pan-y pinch-zoom;
+      }
+      .embla__slide {
+        position: relative;
+        flex: 0 0 100%;
+        overflow: hidden;
+      }
     </style>
+    <!-- Embla Carousel -->
+    <script src="https://unpkg.com/embla-carousel/embla-carousel.umd.js"></script>
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function () {
+        const emblaNode = document.querySelector('.embla')
+        const options = { loop: false }
+        const emblaApi = EmblaCarousel(emblaNode, options)
+
+        // Expose Embla API globally for debugging
+        // TODO: Remove in production
+        window.emblaApi = emblaApi
+        console.log(emblaApi.slideNodes()) // Access API
+      });
+  </script>
   </head>
-  <body class="flex-col bg-slate-950 text-slate-50">
+  <body class="flex-col bg-slate-900 text-slate-50">
    <main class="min-h-screen bg-black">
     <div class="wrapper">
     <!-- Section 1 -->
@@ -70,7 +97,7 @@
           <path class="transition-transform duration-500 ease-out origin-center group-hover:animate-[spin_3s_linear_infinite] [transform-box:fill-box]" d="M74.8457 62.2455C79.2566 65.3461 86.8181 68.4467 86.8181 68.4467C86.8181 68.4467 79.8867 70.3071 74.8457 74.0279C69.8047 77.7486 67.2842 88.2908 67.2842 88.2908C67.2842 88.2908 63.5034 76.5084 60.3528 74.0279C57.2021 71.5473 47.7502 68.4467 47.7502 68.4467C47.7502 68.4467 55.9419 65.9662 60.3528 62.2455C64.7637 58.5247 67.2842 49.2228 67.2842 49.2228C67.2842 49.2228 70.4348 59.1448 74.8457 62.2455Z" fill="#F9FAFB"/>
         </svg>
       </div>
-      <div class="absolute top-[200px] w-full scroll-zoom-fade z-10">      
+      <div class="absolute top-[180px] w-full scroll-zoom-fade z-10">      
         <h1 class="max-w-3xl mx-10 text-3xl font-semibold tracking-tight text-center md:mx-auto md:text-6xl">
           Costa makes building with AI a team sport
         </h1>
@@ -109,8 +136,17 @@
     <section
       class="w-full max-w-[1246px] xl:mx-auto relative  bg-slate-100/15 border-t border-x pt-5 px-5 pb-0 grid min-h-[10vh] box-border rounded-t-2xl overflow-hidden"
     >
-      <div class="w-full p-5 bg-slate-950 text-slate-100 rounded-t-2xl">
-        <p>hello world</p>
+      <div class="w-full p-5 bg-slate-900 text-slate-100 rounded-t-2xl">
+        <div class="embla overflow-hidden">
+          <div class="embla__container">
+            <div class="embla__slide">
+              <img class="w-full object-cover m-5" src="/assets/Session.png" />
+            </div>
+            <div class="embla__slide">
+              <p>hello world</p>
+            </div>
+          </div>
+        </div>
       </div>
       <div
         class="pointer-events-none absolute inset-0
@@ -123,7 +159,7 @@
 
     <!-- Section 3 -->
     <section
-      class="relative grid text-white bg-slate-950 place-content-center"
+      class="relative grid text-white bg-slate-900 place-content-center"
     >
       <div
         class="pointer-events-none absolute inset-0
@@ -136,6 +172,13 @@
       <h1 class="px-8 text-center tracking-tight leading-[120%] relative mt-40">
         © 2025 Costa Security Inc. All rights reserved.
       </h1>
+      <div class="flex gap-4 justify-center mt-6 mb-10 relative text-sm text-white/60">
+        <a href="#" class="hover:text-white">Status</a>
+        <span>/</span>
+        <a href="#" class="hover:text-white">Privacy</a>
+        <span>/</span>
+        <a href="#" class="hover:text-white">Terms</a>
+      </div>
     </section>
     </div>
 </main>
