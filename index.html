@@ -77,6 +77,26 @@
         const options = { loop: false }
         const emblaApi = EmblaCarousel(emblaNode, options)
 
+        const emblaButtons = Array.from(document.querySelectorAll('.embla__button'))
+
+        const setSelectedButton = () => {
+          if (!emblaApi) return
+          const selectedIndex = emblaApi.selectedScrollSnap()
+
+          emblaButtons.forEach((button, index) => {
+            button.dataset.selected = index === selectedIndex ? 'true' : 'false'
+          })
+        }
+
+        emblaApi.on('select', setSelectedButton)
+        setSelectedButton()
+
+        emblaButtons.forEach((button, index) => {
+          button.addEventListener('click', () => {
+            emblaApi.scrollTo(index)
+          })
+        })
+
         // Expose Embla API globally for debugging
         // TODO: Remove in production
         window.emblaApi = emblaApi
@@ -146,6 +166,23 @@
               <p>hello world</p>
             </div>
           </div>
+        <div class="mt-4 flex justify-center gap-2">
+          <button
+            type="button"
+            class="embla__button px-3 py-1 rounded-full text-xs font-medium border border-slate-600 text-slate-400 data-[selected=true]:bg-slate-800 data-[selected=true]:text-white data-[selected=false]:text-slate-400"
+            data-embla-index="0"
+            data-selected="true"
+          >
+            Session
+          </button>
+          <button
+            type="button"
+            class="embla__button px-3 py-1 rounded-full text-xs font-medium border border-slate-600 text-slate-400 data-[selected=true]:bg-slate-800 data-[selected=true]:text-white data-[selected=false]:text-slate-400"
+            data-embla-index="1"
+            data-selected="false"
+          >
+            Hello
+          </button>
         </div>
       </div>
       <div
